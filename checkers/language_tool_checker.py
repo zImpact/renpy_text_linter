@@ -16,7 +16,7 @@ class LanguageToolChecker:
         errors = []
         for match in matches:
             offset = match.offset
-            length = match.errorLength
+            length = match.error_length
             row, col = offset_to_row_col(lines, offset)
 
             fragment = ""
