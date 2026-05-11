@@ -16,14 +16,14 @@ class LanguageToolChecker:
         errors = []
         for match in matches:
             offset = match.offset
-            length = match.errorLength
+            length = match.error_length
             row, col = offset_to_row_col(lines, offset)
 
             fragment = ""
             if 0 <= row < len(lines):
                 fragment = lines[row][col:col + length]
 
-            suggestions = match.replacements if match.ruleId != "WHITESPACE_RULE" else []
+            suggestions = match.replacements if match.rule_id != "WHITESPACE_RULE" else []
             error = Error(
                 checker=constants.LANGUAGE_TOOL_CHECKER,
                 row=row,
