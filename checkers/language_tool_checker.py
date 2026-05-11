@@ -23,7 +23,7 @@ class LanguageToolChecker:
             if 0 <= row < len(lines):
                 fragment = lines[row][col:col + length]
 
-            suggestions = match.replacements if match.ruleId != "WHITESPACE_RULE" else []
+            suggestions = match.replacements if match.rule_id != "WHITESPACE_RULE" else []
             error = Error(
                 checker=constants.LANGUAGE_TOOL_CHECKER,
                 row=row,
